@@ -1,0 +1,16 @@
+# Local/machine-specific files
+.local/
+*.local
+.DS_Store
+Thumbs.db
+
+# Secrets - never commit
+*.env
+secrets.json
+*.key
+*.pem
+
+# Cache and temp
+*.tmp
+*.swp
+.cache/
