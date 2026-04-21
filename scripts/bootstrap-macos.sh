@@ -75,6 +75,22 @@ else
   fi
 fi
 
+blue "Installing gitleaks pre-commit hook"
+HOOK_SRC="$REPO_ROOT/scripts/pre-commit"
+HOOK_DST="$REPO_ROOT/.git/hooks/pre-commit"
+if [ -f "$HOOK_SRC" ]; then
+  mkdir -p "$REPO_ROOT/.git/hooks"
+  cp "$HOOK_SRC" "$HOOK_DST"
+  chmod +x "$HOOK_DST"
+  green "Pre-commit hook installed -> $HOOK_DST"
+  if ! command -v gitleaks &>/dev/null; then
+    yellow "gitleaks not installed — hook is in place but will no-op until gitleaks is installed."
+    yellow "Install with: brew install gitleaks"
+  fi
+else
+  yellow "scripts/pre-commit not found, skipping hook installation"
+fi
+
 blue "Done"
 echo
 echo "Next: open Claude Code or Cowork. CLAUDE.md and memory/ should load automatically."

@@ -129,6 +129,18 @@ if (-not $alreadyInstalled) {
   Write-Ok "SessionStart hook already installed"
 }
 
+Write-Step "Installing gitleaks pre-commit hook"
+$HookSrc  = Join-Path $RepoRoot "scripts\pre-commit"
+$HooksDir = Join-Path $RepoRoot ".git\hooks"
+$HookDst  = Join-Path $HooksDir "pre-commit"
+if (Test-Path $HookSrc) {
+  if (-not (Test-Path $HooksDir)) { New-Item -ItemType Directory -Path $HooksDir | Out-Null }
+  Copy-Item -Path $HookSrc -Destination $HookDst -Force
+  Write-Ok "Pre-commit hook installed -> $HookDst"
+} else {
+  Write-Warn "scripts\pre-commit not found, skipping hook installation"
+}
+
 Write-Step "Done"
 Write-Host ""
 Write-Host "Next: open Claude Code or Cowork. CLAUDE.md and memory/ should load automatically." -ForegroundColor Green
